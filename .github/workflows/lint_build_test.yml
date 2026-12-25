@@ -18,11 +18,11 @@ jobs:
         uses: reviewdog/action-golangci-lint@v2
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          go_version: '1.22'
+          go_version_file: go.mod
           level: error
           filter_mode: nofilter
           reporter: github-pr-review
-          golangci_lint_flags: "--timeout=180s --out-format=colored-line-number"
+          golangci_lint_flags: "--timeout=180s"
       - name: Build
         run: go build ./...
       - name: Test
